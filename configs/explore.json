@@ -1,0 +1,260 @@
+{
+  "name": "探索-第二十八章",
+  "keywords": [
+    "阴阳师"
+  ],
+  "procs": [
+    "onmyoji"
+  ],
+  "capture_mode": "print",
+  "keep_foreground": true,
+  "keep_foreground_every": 8,
+  "detect_interval": 0.15,
+  "max_runs": 0,
+  "hotkeys": true,
+  "reference_size": [
+    1282,
+    722
+  ],
+  "humanize": {
+    "mouse": "human",
+    "area_inset": 0.3,
+    "offset_radius": 3,
+    "pre_click_total": [
+      0.22,
+      0.42
+    ],
+    "move_ratio": [
+      0.55,
+      0.85
+    ],
+    "press_ms": [
+      45,
+      95
+    ],
+    "step_delay": [
+      0.004,
+      0.009
+    ],
+    "bow_range": [
+      0.015,
+      0.06
+    ],
+    "duration_range": [
+      0.1,
+      0.26
+    ],
+    "max_jump": 60,
+    "reset_cursor": [
+      0.7,
+      150,
+      550
+    ],
+    "reset_area_frac": [
+      0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "wind": {
+      "G_0": 12.0,
+      "W_0": 1.5,
+      "M_0": 20.0,
+      "D_0": 30.0
+    }
+  },
+  "templates": [
+    {
+      "name": "exp_boss",
+      "path": "templates/exp_boss.png",
+      "threshold": 0.88
+    },
+    {
+      "name": "exp_boss_ring",
+      "path": "templates/exp_boss_ring.png",
+      "threshold": 0.88
+    },
+    {
+      "name": "exp_monster",
+      "path": "templates/exp_monster.png",
+      "threshold": 0.85
+    },
+    {
+      "name": "exp_map",
+      "path": "templates/exp_map.png",
+      "threshold": 0.85,
+      "roi": [
+        940,
+        560,
+        300,
+        110
+      ]
+    },
+    {
+      "name": "txt_continue",
+      "path": "templates/txt_continue.png",
+      "threshold": 0.85,
+      "roi": [
+        360,
+        650,
+        620,
+        72
+      ]
+    },
+    {
+      "name": "exp_back",
+      "path": "templates/exp_back.png",
+      "threshold": 0.85,
+      "roi": [
+        0,
+        0,
+        140,
+        120
+      ]
+    },
+    {
+      "name": "exp_confirm",
+      "path": "templates/exp_confirm.png",
+      "threshold": 0.85,
+      "roi": [
+        600,
+        340,
+        500,
+        140
+      ]
+    },
+    {
+      "name": "exp_enter",
+      "path": "templates/exp_enter.png",
+      "threshold": 0.85,
+      "roi": [
+        1020,
+        520,
+        240,
+        200
+      ]
+    },
+    {
+      "name": "exp_chapter",
+      "path": "templates/exp_chapter.png",
+      "threshold": 0.85
+    },
+    {
+      "name": "exp_courtyard",
+      "path": "templates/exp_courtyard.png",
+      "threshold": 0.75
+    }
+  ],
+  "rules": [
+    {
+      "when": "exp_confirm",
+      "action": "click",
+      "log": "弹出「确认退出探索」→ 点确认",
+      "min_gap": 2.0,
+      "delay": 0.5,
+      "expect_change": false
+    },
+    {
+      "when": "txt_continue",
+      "action": "click",
+      "log": "结算界面 → 点击屏幕继续",
+      "min_gap": 0.7,
+      "delay": 0.45,
+      "expect_change": false
+    },
+    {
+      "when": "exp_boss",
+      "action": "click",
+      "log": "点 boss 开打",
+      "min_gap": 1.2,
+      "delay": 0.2,
+      "change_timeout": 6.0,
+      "max_fail": 4,
+      "mark": "boss"
+    },
+    {
+      "when": "exp_boss_ring",
+      "action": "click",
+      "log": "点 boss（金圈版）开打",
+      "min_gap": 1.2,
+      "delay": 0.2,
+      "change_timeout": 6.0,
+      "mark": "boss",
+      "max_fail": 4
+    },
+    {
+      "when": "exp_monster",
+      "action": "click",
+      "log": "点妖怪开打",
+      "min_gap": 1.2,
+      "delay": 0.2,
+      "change_timeout": 6.0,
+      "max_fail": 4
+    },
+    {
+      "when": "exp_map",
+      "action": "drag",
+      "log": "画面上没怪了，拖动地图找",
+      "point": [
+        1120,
+        430,
+        520,
+        430
+      ],
+      "min_gap": 2.5,
+      "expect_change": false,
+      "guard": [
+        "exp_monster"
+      ]
+    },
+    {
+      "when": "exp_enter",
+      "action": "click",
+      "log": "章节页 → 点「探索」进入地图",
+      "min_gap": 2.0,
+      "delay": 0.3,
+      "mark": "enter",
+      "expect_change": false,
+      "count_as": "run"
+    },
+    {
+      "when": "exp_back",
+      "action": "click",
+      "log": "boss 打完 → 点左上角返回",
+      "min_gap": 4.0,
+      "delay": 0.6,
+      "gate": "boss_done",
+      "expect_change": false,
+      "mark": "back",
+      "require": [
+        "exp_map"
+      ]
+    },
+    {
+      "when": "exp_chapter",
+      "action": "click",
+      "log": "退到章节选择页 → 点第二十八章",
+      "min_gap": 2.5,
+      "delay": 0.8,
+      "expect_change": false
+    },
+    {
+      "when": "exp_courtyard",
+      "action": "click_fixed",
+      "log": "在庭院 → 点「探索」木牌",
+      "min_gap": 3.0,
+      "delay": 0.8,
+      "expect_change": false,
+      "point": [
+        753,
+        266
+      ]
+    }
+  ],
+  "stall": {
+    "seconds": 90,
+    "action": "wait"
+  },
+  "chase_clicks": true,
+  "probe": "exp_map"
+}

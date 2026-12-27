@@ -1,0 +1,131 @@
+{
+  "name": "御魂-八岐大蛇",
+  "keywords": [
+    "阴阳师"
+  ],
+  "procs": [
+    "onmyoji"
+  ],
+  "keep_foreground": false,
+  "detect_interval": 0.25,
+  "max_runs": 0,
+  "hotkeys": true,
+  "humanize": {
+    "mouse": "human",
+    "area_inset": 0.3,
+    "offset_radius": 3,
+    "pre_click_total": [
+      0.45,
+      1.15
+    ],
+    "move_ratio": [
+      0.55,
+      0.85
+    ],
+    "press_ms": [
+      60,
+      180
+    ],
+    "step_delay": [
+      0.006,
+      0.013
+    ],
+    "bow_range": [
+      0.015,
+      0.06
+    ],
+    "duration_range": [
+      0.15,
+      0.65
+    ],
+    "max_jump": 60,
+    "reset_cursor": [
+      0.7,
+      150,
+      550
+    ],
+    "reset_area_frac": [
+      0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "wind": {
+      "G_0": 12.0,
+      "W_0": 1.5,
+      "M_0": 20.0,
+      "D_0": 30.0
+    }
+  },
+  "templates": [
+    {
+      "name": "btn_challenge_hun",
+      "path": "templates/btn_challenge_hun.png",
+      "threshold": 0.88,
+      "roi": [
+        1080,
+        520,
+        150,
+        214
+      ]
+    },
+    {
+      "name": "btn_victory_hun",
+      "path": "templates/btn_victory_hun.png",
+      "threshold": 0.85,
+      "roi": [
+        180,
+        380,
+        380,
+        280
+      ]
+    },
+    {
+      "name": "txt_continue",
+      "path": "templates/txt_continue.png",
+      "threshold": 0.85,
+      "roi": [
+        360,
+        650,
+        620,
+        72
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": "btn_challenge_hun",
+      "action": "click",
+      "log": "点击「挑战」开始战斗",
+      "min_gap": 4.0,
+      "change_timeout": 8.0,
+      "count_as": "run",
+      "max_fail": 3
+    },
+    {
+      "when": "btn_victory_hun",
+      "action": "click",
+      "log": "胜利界面（3 秒窗口）→ 点一下跳结算",
+      "min_gap": 2.0,
+      "delay": 0.5,
+      "change_timeout": 4.0,
+      "max_fail": 4
+    },
+    {
+      "when": "txt_continue",
+      "action": "click",
+      "log": "结算界面 → 点击屏幕继续",
+      "min_gap": 2.5,
+      "delay": 2.0,
+      "expect_change": false
+    }
+  ],
+  "stall": {
+    "seconds": 60,
+    "action": "wait"
+  },
+  "reference_size": [
+    1282,
+    722
+  ]
+}

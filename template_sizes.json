@@ -1,0 +1,110 @@
+{
+  "barrier_exit": [
+    52,
+    52
+  ],
+  "barrier_title": [
+    178,
+    48
+  ],
+  "btn_attack": [
+    127,
+    60
+  ],
+  "btn_barrier": [
+    100,
+    88
+  ],
+  "btn_challenge": [
+    148,
+    136
+  ],
+  "btn_challenge_hun": [
+    110,
+    142
+  ],
+  "btn_ready": [
+    132,
+    114
+  ],
+  "btn_victory": [
+    320,
+    288
+  ],
+  "btn_victory_hun": [
+    280,
+    182
+  ],
+  "btn_yuling": [
+    125,
+    115
+  ],
+  "btn_yuling_ready": [
+    130,
+    155
+  ],
+  "exp_back": [
+    64,
+    66
+  ],
+  "exp_boss": [
+    72,
+    68
+  ],
+  "exp_boss_ring": [
+    72,
+    70
+  ],
+  "exp_chapter": [
+    132,
+    34
+  ],
+  "exp_confirm": [
+    136,
+    60
+  ],
+  "exp_courtyard": [
+    66,
+    107
+  ],
+  "exp_enter": [
+    130,
+    130
+  ],
+  "exp_map": [
+    170,
+    34
+  ],
+  "exp_monster": [
+    52,
+    48
+  ],
+  "exp_monster_ring": [
+    52,
+    48
+  ],
+  "hub_marker": [
+    68,
+    36
+  ],
+  "stamp_broken": [
+    50,
+    66
+  ],
+  "team_challenge": [
+    100,
+    106
+  ],
+  "ticket_icon": [
+    50,
+    52
+  ],
+  "ticket_slash30": [
+    37,
+    18
+  ],
+  "txt_continue": [
+    212,
+    38
+  ]
+}

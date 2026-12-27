@@ -1,0 +1,164 @@
+{
+  "name": "结界突破",
+  "keywords": [
+    "阴阳师"
+  ],
+  "procs": [
+    "onmyoji"
+  ],
+  "keep_foreground": true,
+  "detect_interval": 0.15,
+  "max_runs": 0,
+  "hotkeys": true,
+  "humanize": {
+    "mouse": "human",
+    "area_inset": 0.3,
+    "offset_radius": 3,
+    "pre_click_total": [
+      0.25,
+      0.5
+    ],
+    "move_ratio": [
+      0.55,
+      0.85
+    ],
+    "press_ms": [
+      50,
+      110
+    ],
+    "step_delay": [
+      0.006,
+      0.013
+    ],
+    "bow_range": [
+      0.015,
+      0.06
+    ],
+    "duration_range": [
+      0.1,
+      0.28
+    ],
+    "max_jump": 60,
+    "reset_cursor": [
+      0.7,
+      150,
+      550
+    ],
+    "reset_area_frac": [
+      0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "wind": {
+      "G_0": 12.0,
+      "W_0": 1.5,
+      "M_0": 20.0,
+      "D_0": 30.0
+    }
+  },
+  "templates": [
+    {
+      "name": "btn_attack",
+      "path": "templates/btn_attack.png",
+      "threshold": 0.85
+    },
+    {
+      "name": "btn_ready",
+      "path": "templates/btn_ready.png",
+      "threshold": 0.85,
+      "roi": [
+        1060,
+        480,
+        222,
+        220
+      ]
+    },
+    {
+      "name": "barrier_title",
+      "path": "templates/barrier_title.png",
+      "threshold": 0.85,
+      "roi": [
+        530,
+        55,
+        230,
+        80
+      ]
+    },
+    {
+      "name": "txt_continue",
+      "path": "templates/txt_continue.png",
+      "threshold": 0.85,
+      "roi": [
+        360,
+        650,
+        620,
+        72
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": "btn_attack",
+      "action": "click",
+      "log": "点「进攻」开打",
+      "min_gap": 1.2,
+      "delay": 0.25,
+      "change_timeout": 6.0,
+      "count_as": "run",
+      "max_fail": 3
+    },
+    {
+      "when": "btn_ready",
+      "action": "click",
+      "log": "点「准备」开打",
+      "min_gap": 1.2,
+      "delay": 0.25,
+      "change_timeout": 8.0,
+      "max_fail": 4
+    },
+    {
+      "when": "txt_continue",
+      "action": "click",
+      "log": "点击屏幕继续（结算 / 每3场奖励）",
+      "min_gap": 0.8,
+      "delay": 0.5,
+      "expect_change": false
+    },
+    {
+      "when": "barrier_title",
+      "action": "grid",
+      "log": "选一个对手",
+      "grid": [
+        145,
+        140,
+        1040,
+        490
+      ],
+      "cols": 3,
+      "rows": 3,
+      "min_gap": 1.0,
+      "expect_change": false,
+      "skip": {
+        "mode": "dark",
+        "threshold": 135
+      },
+      "refresh_area": [
+        975,
+        565,
+        135,
+        55
+      ]
+    }
+  ],
+  "stall": {
+    "seconds": 90,
+    "action": "stop"
+  },
+  "keep_foreground_every": 12,
+  "grid_max_misses": 10,
+  "reference_size": [
+    1282,
+    722
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "name": "★通用配置示例（复制本文件改成其它副本）",
+  "keywords": [
+    "阴阳师"
+  ],
+  "procs": [
+    "onmyoji"
+  ],
+  "keep_foreground": false,
+  "detect_interval": 0.25,
+  "max_runs": 0,
+  "max_minutes": 0,
+  "hotkeys": true,
+  "beep_on_stop": true,
+  "humanize": {
+    "mouse": "human",
+    "area_inset": 0.3,
+    "offset_radius": 3,
+    "pre_click_total": [
+      0.45,
+      1.15
+    ],
+    "move_ratio": [
+      0.55,
+      0.85
+    ],
+    "press_ms": [
+      60,
+      180
+    ],
+    "step_delay": [
+      0.006,
+      0.013
+    ],
+    "bow_range": [
+      0.015,
+      0.06
+    ],
+    "duration_range": [
+      0.15,
+      0.65
+    ],
+    "max_jump": 60,
+    "reset_cursor": [
+      0.7,
+      150,
+      550
+    ],
+    "reset_area_frac": [
+      0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "wind": {
+      "G_0": 12.0,
+      "W_0": 1.5,
+      "M_0": 20.0,
+      "D_0": 30.0
+    }
+  },
+  "_notes": [
+    "templates: 每项 {name, path, threshold, roi:[x,y,w,h], click_point:[x,y]}",
+    "roi 是客户区内的搜索范围，写小一点又快又不容易误判；不写则全屏搜索",
+    "click_point 可选，指定点击模板内的相对坐标；不写则点模板中心",
+    "rules 从上到下匹配，命中即执行；when=模板名，action=click/click_fixed/key/stop/none",
+    "min_gap: 同一规则两次触发的最小间隔秒；delay: 命中后延迟再点",
+    "count_as:'run' 表示这条规则代表「一轮的开始」，配合 max_runs 使用",
+    "觉醒/探索这类需要多点一次「出战」的副本，用 template_tool 采一个出战按钮的模板，",
+    "再在 rules 里加一条 {when:'btn_start_battle', action:'click'} 即可（放在挑战规则之后）"
+  ],
+  "templates": [
+    {
+      "name": "btn_challenge",
+      "path": "templates/btn_challenge.png",
+      "threshold": 0.8,
+      "roi": [
+        980,
+        500,
+        302,
+        222
+      ]
+    },
+    {
+      "name": "btn_victory",
+      "path": "templates/btn_victory.png",
+      "threshold": 0.85,
+      "roi": [
+        110,
+        370,
+        420,
+        350
+      ]
+    },
+    {
+      "name": "txt_continue",
+      "path": "templates/txt_continue.png",
+      "threshold": 0.85,
+      "roi": [
+        360,
+        650,
+        620,
+        72
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": "btn_challenge",
+      "action": "click",
+      "log": "点击「挑战」",
+      "min_gap": 4.0,
+      "change_timeout": 8.0,
+      "count_as": "run",
+      "max_fail": 3
+    },
+    {
+      "when": "btn_victory",
+      "action": "click",
+      "log": "胜利界面 → 点空白处跳到结算",
+      "min_gap": 2.5,
+      "delay": 1.0,
+      "change_timeout": 6.0,
+      "max_fail": 5
+    },
+    {
+      "when": "txt_continue",
+      "action": "click",
+      "log": "点击屏幕继续",
+      "min_gap": 2.0,
+      "delay": 2.2,
+      "change_timeout": 4.0,
+      "max_fail": 6
+    }
+  ],
+  "stall": {
+    "seconds": 60,
+    "action": "wait"
+  },
+  "reference_size": [
+    1282,
+    722
+  ]
+}

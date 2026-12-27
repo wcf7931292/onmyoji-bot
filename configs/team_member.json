@@ -1,0 +1,115 @@
+{
+  "name": "组队-队员",
+  "keywords": [
+    "阴阳师"
+  ],
+  "procs": [
+    "onmyoji"
+  ],
+  "window_index": 0,
+  "capture_mode": "print",
+  "keep_foreground": true,
+  "keep_foreground_every": 8,
+  "detect_interval": 0.3,
+  "max_runs": 0,
+  "hotkeys": false,
+  "reference_size": [
+    1282,
+    722
+  ],
+  "humanize": {
+    "mouse": "human",
+    "area_inset": 0.3,
+    "offset_radius": 3,
+    "pre_click_total": [
+      0.4,
+      0.95
+    ],
+    "move_ratio": [
+      0.55,
+      0.85
+    ],
+    "press_ms": [
+      90,
+      190
+    ],
+    "step_delay": [
+      0.006,
+      0.013
+    ],
+    "bow_range": [
+      0.015,
+      0.06
+    ],
+    "duration_range": [
+      0.15,
+      0.65
+    ],
+    "max_jump": 60,
+    "reset_cursor": [
+      0.5,
+      120,
+      420
+    ],
+    "reset_area_frac": [
+      0.55,
+      0.45,
+      0.45,
+      0.55
+    ],
+    "wind": {
+      "G_0": 12.0,
+      "W_0": 1.5,
+      "M_0": 20.0,
+      "D_0": 30.0
+    }
+  },
+  "templates": [
+    {
+      "name": "btn_victory_hun",
+      "path": "templates/btn_victory_hun.png",
+      "threshold": 0.85,
+      "roi": [
+        150,
+        380,
+        420,
+        300
+      ]
+    },
+    {
+      "name": "txt_continue",
+      "path": "templates/txt_continue.png",
+      "threshold": 0.85,
+      "roi": [
+        360,
+        650,
+        620,
+        72
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": "btn_victory_hun",
+      "action": "click",
+      "log": "胜利界面 → 点一下继续",
+      "min_gap": 2.0,
+      "delay": 0.8,
+      "change_timeout": 8.0,
+      "max_fail": 6
+    },
+    {
+      "when": "txt_continue",
+      "action": "click",
+      "log": "结算界面 → 点击屏幕继续",
+      "min_gap": 2.0,
+      "delay": 1.2,
+      "change_timeout": 5.0,
+      "max_fail": 6
+    }
+  ],
+  "stall": {
+    "seconds": 90,
+    "action": "wait"
+  }
+}
